@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-hover: #111111;
+  --color-border: #1a1a1a;
+  --color-border-light: #262626;
+  --color-accent: #8b5cf6;
+  --color-accent-light: #a78bfa;
+  --color-accent-dark: #7c3aed;
+  --color-accent-dim: #4c1d95;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #525252;
+  --color-positive: #22c55e;
+  --color-negative: #ef4444;
+  --color-warning: #f59e0b;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 3px;
+}
+
+/* Briefing markdown content styles */
+.briefing-content h2 {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.briefing-content h2:first-child {
+  margin-top: 0;
+}
+
+.briefing-content h3 {
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.briefing-content p {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.briefing-content strong {
+  color: var(--color-text-primary);
+}
+
+.briefing-content em {
+  color: var(--color-accent-light);
+  font-style: italic;
+}
+
+.briefing-content ul,
+.briefing-content ol {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.briefing-content li {
+  margin-bottom: 0.25rem;
+}
+
+.briefing-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5rem 0;
+}
+
+.briefing-content a {
+  color: var(--color-accent-light);
+  text-decoration: underline;
+}
+
+/* Compact briefing styles inside market cards */
+.market-card-analysis .briefing-content h2 {
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.market-card-analysis .briefing-content h3 {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.market-card-analysis .briefing-content p,
+.market-card-analysis .briefing-content ul,
+.market-card-analysis .briefing-content ol {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.market-card-analysis .briefing-content hr {
+  margin: 0.75rem 0;
+}

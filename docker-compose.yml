@@ -1,0 +1,55 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: yeet-backend
+    environment:
+      - XAI_API_KEY=${XAI_API_KEY}
+      - DATABASE_URL=${DATABASE_URL:-sqlite+aiosqlite:///./data/yeet.db}
+      - SCHEDULER_INTERVAL_HOURS=${SCHEDULER_INTERVAL_HOURS:-6}
+      - SCHEDULER_ENABLED=${SCHEDULER_ENABLED:-false}
+      - SNAPSHOT_RETENTION_DAYS=${SNAPSHOT_RETENTION_DAYS:-90}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:42069}
+    volumes:
+      - yeet-data:/app/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - yeet-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: yeet-frontend
+    expose:
+      - "3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - yeet-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: yeet-nginx
+    ports:
+      - "42069:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - yeet-network
+
+volumes:
+  yeet-data:
+
+networks:
+  yeet-network:
